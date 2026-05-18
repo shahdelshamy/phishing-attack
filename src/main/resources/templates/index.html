@@ -3,18 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <title>URL Checker</title>
-</head>
+    <link rel="stylesheet" th:href="@{/style/index.css}" /></head>
 <body>
 
-    <h2>Check URL Safety</h2>
+<div class="card">
+    <p class="card-title">URL safety checker</p>
+    <p class="card-sub">Paste a URL below to check for phishing signals.</p>
 
     <form action="/check" method="post">
-        <input type="text" name="url" placeholder="Enter URL" required />
-        <button type="submit">Check</button>
+        <div class="input-group">
+            <input type="text" name="url" th:value="${url}" placeholder="https://example.com" required />
+            <button type="submit">Check</button>
+        </div>
     </form>
 
-    <p th:text="${result}"></p>
-
+    <div th:if="${result}" th:classappend="${
+                #strings.startsWith(result,'Likely') ? 'safe' :
+                #strings.startsWith(result,'Suspicious') ? 'suspicious' : 'danger'
+             }" class="result">
+        <div class="dot"></div>
+        <span th:text="${result}"></span>
+    </div>
+</div>
 
 </body>
 </html>
